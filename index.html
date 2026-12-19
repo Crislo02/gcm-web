@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<script>document.write('<base href="' + (location.pathname.indexOf('/gcm-web/') === 0 ? '/gcm-web/' : '/') + '">');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GCM Suplementos</title>
+<meta name="description" content="Suplementos deportivos en San Juan: proteínas, creatinas, pre entrenos y combos de Star Nutrition, ENA, Gold Nutrition, One Fit y más. 20% OFF por transferencia y hasta 6 cuotas sin interés. Envíos a todo el país.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GCM Suplementos">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://gcmsuplementos.com/">
+<meta property="og:title" content="GCM Suplementos">
+<meta property="og:description" content="Suplementos deportivos en San Juan. 20% OFF por transferencia, hasta 6 cuotas sin interés y envíos a todo el país.">
+<meta property="og:image" content="https://gcmsuplementos.com/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="img/favicon.ico">
+<link rel="apple-touch-icon" href="img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap topbar-in"><a href="como-comprar/" data-link>¿Cómo comprar?</a><span>|</span><a href="contacto/" data-link>Contacto</a></div></div>
+
+<header class="head" id="head">
+  <div class="adbar adbar-cel" id="adbarCel"></div>
+  <div class="wrap head-in">
+    <button class="icon-btn burger" id="burger" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="searchInput" name="q" placeholder="¿Qué estás buscando?" autocomplete="off" aria-label="Buscar">
+      <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <div class="search-res" id="searchRes" hidden></div>
+    </form>
+    <a href="./" data-link class="logo" aria-label="GCM Suplementos, inicio"><img src="img/logo.webp" alt="GCM Suplementos" width="300" height="123"></a>
+    <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></svg>
+      <span class="cart-count">(<span id="cartCount">0</span>)</span>
+    </button>
+  </div>
+  <div class="wrap search-cel-wrap"><form class="search search-cel" id="searchFormCel" role="search">
+    <input type="search" id="searchInputCel" name="q" placeholder="¿Qué estás buscando?" autocomplete="off" aria-label="Buscar">
+    <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </form></div>
+  <nav class="nav" aria-label="Menú principal">
+    <a href="./" data-link>Inicio</a>
+    <div class="nav-dd"><a href="productos/" data-link>Productos</a><div class="dd" id="navCats"></div></div>
+    <a href="contacto/" data-link>Contacto</a>
+  </nav>
+  <div class="adbar adbar-pc" id="adbarPc"></div>
+</header>
+
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-bg" data-close-menu></div>
+  <div class="mnav-box">
+    <div class="mnav-head"><img src="img/logo.webp" alt="GCM"><button class="icon-btn" data-close-menu aria-label="Cerrar">✕</button></div>
+    <a href="./" data-link>Inicio</a>
+    <a href="productos/" data-link>Productos</a>
+    <div class="mnav-cats" id="mnavCats"></div>
+    <a href="como-comprar/" data-link>¿Cómo comprar?</a>
+    <a href="contacto/" data-link>Contacto</a>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><h4>Seguinos</h4><a class="ig" id="footIg" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div>
+    <div><h4>Categorías</h4><a href="./" data-link>Inicio</a><a href="productos/" data-link>Productos</a><a href="como-comprar/" data-link>¿Cómo comprar?</a><a href="contacto/" data-link>Contacto</a></div>
+    <div><h4>Contactanos</h4><div id="footContact"></div></div>
+    <div><h4>Medios de pago</h4><div class="pays">Transferencia · Efectivo en San Juan · Visa · Mastercard · American Express · Naranja · Cabal · Débito · Mercado Pago</div></div>
+  </div>
+  <div class="foot-legal"><div class="wrap">
+    <span>Copyright GCM suplementos - <span id="footCuit"></span> - <span id="year"></span>. Todos los derechos reservados.</span>
+    <span>Defensa de las y los consumidores. Para reclamos <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">ingresá acá.</a> / <a id="arrepentimiento" target="_blank" rel="noopener">Botón de arrepentimiento</a></span>
+  </div></div>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+
+<div class="cookies" id="cookies" hidden><span>Al navegar por este sitio <b>aceptás el uso de cookies</b> para agilizar tu experiencia de compra.</span><button id="cookiesOk">Entendido</button></div>
+
+<!-- Carrito y checkout -->
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-bg" data-close-drawer></div>
+  <div class="drawer-box" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <button class="icon-btn" id="backBtn" hidden aria-label="Volver">‹</button>
+      <h3 id="drawerTitle">Carrito de compras</h3>
+      <button class="icon-btn" data-close-drawer aria-label="Cerrar">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="productos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

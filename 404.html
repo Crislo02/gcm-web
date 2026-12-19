@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><title>GCM Suplementos</title>
+<script>
+// GitHub Pages no conoce las direcciones de la tienda (/productos/..., /creatinas/, /contacto/).
+// Esta página las manda al inicio, que muestra la página correcta.
+(function () {
+  var l = location, base = l.pathname.indexOf('/gcm-web/') === 0 ? '/gcm-web/' : '/';
+  var rest = l.pathname.slice(base.length);
+  l.replace(base + '?r=' + encodeURIComponent(rest + l.search) + l.hash);
+})();
+</script></head><body style="background:#0a0a0a"></body></html>
