@@ -56,10 +56,22 @@
   new MutationObserver(() => prepare(app)).observe(app, { childList: true, subtree: true });
   prepare(document);
 
+  // ---------- Un solo manejador de mouse, como máximo una vez por cuadro ----------
+  const moveFns = [];
+  const onMove = f => moveFns.push(f);
+  if (fine && !reduce) {
+    let last = null, queued = false;
+    document.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      last = e; if (queued) return; queued = true;
+      requestAnimationFrame(() => { queued = false; moveFns.forEach(f => f(last)); });
+    }, { passive: true });
+  }
+
   // ---------- Tarjetas: inclinación 3D y brillo que sigue al cursor ----------
   if (fine && !reduce) {
     let cur = null;
-    document.addEventListener("pointermove", e => {
+    onMove(e => {
       const it = e.target.closest && e.target.closest(".item");
       if (cur && cur !== it) { cur.style.transform = ""; cur.classList.remove("tilting"); cur = null; }
       if (!it) return;
@@ -67,38 +79,15 @@
       const r = it.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       it.style.setProperty("--mx", x * 100 + "%"); it.style.setProperty("--my", y * 100 + "%");
       it.style.transform = `translateY(-8px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg)`;
-    }, { passive: true });
+    });
     document.addEventListener("pointerleave", () => { if (cur) { cur.style.transform = ""; cur = null; } });
-  }
-
-  // ---------- Cursor propio ----------
-  if (fine && !reduce) {
-    const dot = document.createElement("div"), ring = document.createElement("div");
-    dot.className = "cur-dot"; ring.className = "cur-ring"; document.body.append(dot, ring);
-    let mx = -100, my = -100, rx = -100, ry = -100, shown = false;
-    addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse") return;
-      mx = e.clientX; my = e.clientY;
-      if (!shown) { shown = true; rx = mx; ry = my; document.documentElement.classList.add("has-cursor"); }
-      const t = e.target;
-      const onImg = t.closest && t.closest(".item-ph, .slide, .promo-tile, .cat-tile");
-      const onLink = t.closest && t.closest("a, button, label, summary, select");
-      ring.classList.toggle("view", !!onImg); ring.classList.toggle("link", !onImg && !!onLink);
-    }, { passive: true });
-    document.addEventListener("mouseleave", () => { document.documentElement.classList.remove("has-cursor"); shown = false; });
-    addEventListener("pointerdown", () => ring.classList.add("down")); addEventListener("pointerup", () => ring.classList.remove("down"));
-    (function loop() {
-      rx = lerp(rx, mx, .18); ry = lerp(ry, my, .18);
-      dot.style.transform = `translate(${mx}px,${my}px)`; ring.style.transform = `translate(${rx}px,${ry}px)` + (ring.classList.contains("down") ? " scale(.85)" : "");
-      requestAnimationFrame(loop);
-    })();
   }
 
   // ---------- Botones magnéticos ----------
   if (fine && !reduce) {
     const SEL = ".cart-btn, .wa-float, .btn-gold:not(:disabled), .slide .btn-dark, .arrows button, .slider .ctrls button, .foot .ig";
     let mag = null;
-    document.addEventListener("pointermove", e => {
+    onMove(e => {
       const b = e.target.closest && e.target.closest(SEL);
       if (mag && mag !== b) { mag.style.transform = ""; mag = null; }
       if (!b) return;
@@ -106,28 +95,28 @@
       const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
       const k = r.width > 200 ? .08 : .3;
       b.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
-    }, { passive: true });
+    });
   }
 
   // ---------- Carrusel: leve paralaje con el mouse ----------
   if (fine && !reduce) {
-    document.addEventListener("pointermove", e => {
+    onMove(e => {
       const s = e.target.closest && e.target.closest("#slider"); if (!s) return;
       const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       const img = $(".slide.on img", s); if (img) img.style.translate = `${x * -18}px ${y * -12}px`;
-    }, { passive: true });
+    });
   }
 
   // ---------- Ficha: lupa al pasar el mouse por la foto ----------
   if (fine && !reduce) {
-    document.addEventListener("pointermove", e => {
+    onMove(e => {
       const g = e.target.closest && e.target.closest(".gal-main");
       $$(".gal-main.zoom").forEach(x => { if (x !== g) x.classList.remove("zoom"); });
       if (!g || e.target.closest("button")) { if (g) g.classList.remove("zoom"); return; }
       const r = g.getBoundingClientRect();
       g.style.setProperty("--zx", ((e.clientX - r.left) / r.width) * 100 + "%"); g.style.setProperty("--zy", ((e.clientY - r.top) / r.height) * 100 + "%");
       g.classList.add("zoom");
-    }, { passive: true });
+    });
     document.addEventListener("click", e => { if (e.target.closest("[data-img], [data-imgstep]")) setTimeout(() => { const i = $(".gal-main > img"); if (i) i.classList.add("swap"); }); }, true);
   }
 

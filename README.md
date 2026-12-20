@@ -32,6 +32,6 @@ Poné la URL /exec de la app en `urlApp` de `config.js`. La web pide `?api=web` 
 
 ## Animaciones (versión 02)
 
-`fx.css` y `fx.js` suman la capa de animaciones: pantalla de carga, cursor propio, tarjetas con inclinación 3D y brillo, segunda foto al pasar el mouse, revelado al hacer scroll, marquesina de marcas, botones magnéticos, lupa en la foto del producto, "volar al carrito" y transiciones entre páginas. Se apagan solas si el celular tiene activado "reducir movimiento".
+`fx.css` y `fx.js` suman la capa de animaciones: pantalla de carga, tarjetas con inclinación 3D y brillo, segunda foto al pasar el mouse, revelado al hacer scroll, marquesina de marcas, botones magnéticos, lupa en la foto del producto, "volar al carrito" y transiciones entre páginas. Se apagan solas si el celular tiene activado "reducir movimiento".
 
 Para volver a la versión 01 (sin animaciones), está guardada en la rama `version-01`.
