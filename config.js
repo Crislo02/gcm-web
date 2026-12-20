@@ -75,7 +75,15 @@ window.CONFIG = {
     "mutant-mass-15kg-yuo3g",
   ],
   productoPrincipal: "creatina-monohidrato-1kg-star-nutrition-zxy9d",
-  ofertas: ["combo-definicion"],
+  // Ofertas: todos los combos de proteína + creatina
+  ofertas: [
+    "combo-definicion",
+    "combo-one-fit-proteina-creatina-phu2m",
+    "combo-star-nutrition-proteina-creatina-6ez6e",
+    "combo-ena-sport-proteina-creatina-p4nzu",
+    "combo-gold-nutrition-proteina-creatina-sqmnr",
+    "combo-body-advance-proteina-creatina-1garx",
+  ],
   marcas: ["img/marcas/marca-1.webp", "img/marcas/marca-2.webp", "img/marcas/marca-3.webp", "img/marcas/marca-4.webp", "img/marcas/marca-5.webp", "img/marcas/marca-6.webp"],
   promos: {
     titulo: "🎄 ¡Super Promo Fiestas!",

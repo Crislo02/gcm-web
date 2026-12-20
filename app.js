@@ -36,9 +36,9 @@
   // ---------- Tarjeta ----------
   function card(p) {
     const out = sinStock(p);
-    const img = p.imagenes[0] ? `<img src="${esc(p.imagenes[0])}" alt="${esc(p.nombre)}" loading="lazy">` : "";
+    const img = (p.imagenes[0] ? `<img src="${esc(p.imagenes[0])}" alt="${esc(p.nombre)}" loading="lazy">` : "") + (p.imagenes[1] ? `<img class="alt" src="${esc(p.imagenes[1])}" alt="" loading="lazy" aria-hidden="true">` : "");
     const sab = p.sabores && p.sabores.length > 1 ? `<div class="sabores-mini">${p.sabores.map(s => `<span>${esc(s.nombre)}</span>`).join("")}</div>` : "";
-    return `<div class="item">
+    return `<div class="item"><span class="glare" aria-hidden="true"></span>
       <a href="productos/${esc(p.id)}/" data-link class="item-ph">${img}${out ? `<span class="nostock">SIN STOCK</span>` : ""}</a>
       <div class="item-body">
         <a href="productos/${esc(p.id)}/" data-link style="text-decoration:none">${labelsHTML(p)}<div class="item-name">${esc(p.nombre)}</div>${priceHTML(p)}</a>
@@ -53,7 +53,8 @@
     const u = new URL(href, document.baseURI);
     if (u.origin !== location.origin) { location.href = href; return; }
     history[replace ? "replaceState" : "pushState"](null, "", u.pathname + u.search + u.hash);
-    render(); window.scrollTo(0, 0);
+    const run = () => { render(); window.scrollTo(0, 0); };
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(run); else run();
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-link]");
@@ -97,8 +98,8 @@
         <div class="rail" id="catRail">${catTiles}</div></div></section>
       ${dest.length ? `<section class="sec sec-white"><div class="wrap"><div class="sec-head"><h2>Destacados</h2></div>${grid(dest)}</div></section>` : ""}
       ${main ? `<section class="sec pd-main-sec"><div class="wrap" id="mainProduct"></div></section>` : ""}
-      <section class="brands"><div class="wrap"><div class="sec-head"><h2>Marcas que trabajamos</h2></div><div class="brands-row">${C.marcas.map(m => `<img src="${esc(m)}" alt="Marca" loading="lazy">`).join("")}</div></div></section>
-      ${ofer.length ? `<section class="sec"><div class="wrap"><div class="sec-head"><h2>Ofertas</h2></div><div style="display:flex;justify-content:center"><div class="grid" style="grid-template-columns:repeat(${Math.min(ofer.length, 6)},minmax(0,170px))">${ofer.map(card).join("")}</div></div></div></section>` : ""}
+      <section class="brands"><div class="wrap"><div class="sec-head"><h2>Marcas que trabajamos</h2></div><div class="marquee"><div class="marquee-track">${[0, 1].map(k => C.marcas.map(m => `<img src="${esc(m)}" alt="${k ? "" : "Marca"}" loading="lazy">`).join("")).join("")}</div></div></div></section>
+      ${ofer.length ? `<section class="sec sec-ofertas"><div class="wrap"><div class="sec-head"><h2>Ofertas</h2><a href="combos-tltfq/" data-link>Ver todos los combos</a></div>${grid(ofer)}</div></section>` : ""}
       ${promos}
       <section class="ig-sec"><div class="wrap ig-row"><div><h3>${svgIg} ${esc(C.instagram)}</h3><div>Estamos en Instagram</div></div><a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">Seguinos</a></div></section>
       ${services()}`;
@@ -115,7 +116,8 @@
   function startSlider() {
     const el = $("#slider"); if (!el) return;
     const track = $(".slides", el), n = C.slider.length; let i = 0;
-    const show = k => { i = (k + n) % n; track.style.transform = `translateX(-${i * 100}%)`; document.querySelectorAll("#dots i").forEach((d, j) => d.classList.toggle("on", j === i)); };
+    track.querySelector(".slide")?.classList.add("on");
+    const show = k => { i = (k + n) % n; track.style.transform = `translateX(-${i * 100}%)`; track.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("on", j === i)); document.querySelectorAll("#dots i").forEach((d, j) => d.classList.toggle("on", j === i)); };
     clearInterval(slTimer); slTimer = setInterval(() => { if (!document.hidden && document.body.contains(el)) show(i + 1); else if (!document.body.contains(el)) clearInterval(slTimer); }, 5000);
     el.addEventListener("click", e => { const b = e.target.closest("[data-sl]"); if (b) { e.preventDefault(); show(i + +b.dataset.sl); clearInterval(slTimer); } });
     let x0 = null;
@@ -299,7 +301,7 @@
     const key = id + "|" + (sabor || "");
     const l = cart.find(x => x.key === key);
     if (l) l.qty = Math.min(20, l.qty + qty); else cart.push({ key, id, sabor, qty });
-    save(); toast("Agregado al carrito");
+    save(); toast("Agregado al carrito"); document.dispatchEvent(new CustomEvent("gcm:add"));
     const p = byId[id]; track("AddToCart", { content_ids: [p.sku || p.id], content_name: p.nombre, content_type: "product", value: transf(lineTotal(p, qty)), currency: "ARS" });
   }
   function updateBadge() { const n = cart.reduce((a, l) => a + l.qty, 0); $("#cartCount").textContent = n; $("#cartBtn").classList.toggle("has", n > 0); }
