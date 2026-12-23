@@ -263,7 +263,7 @@ window.PRODUCTOS = [
   "categorias": [
    "creatinas"
   ],
-  "precio": 31250.0,
+  "precio": 33750,
   "antes": null,
   "stock": 15,
   "imagenes": [

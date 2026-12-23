@@ -43,7 +43,7 @@ window.CONFIG = {
 
   // Carrusel principal: imagen de PC (1580x600) y de celular (1080x1350)
   slider: [
-    { pc: "img/banners/slider-1-pc.webp", cel: "img/banners/slider-1-cel.webp", link: "productos/creatina-monohidrato-300-g-star-nutrition/" },
+    // Banner de Star a $25.000 sacado el 23/12/2026: Star ahora está a $27.000 por transferencia.
     { pc: "img/banners/slider-2-pc.webp", cel: "img/banners/slider-2-cel.webp", link: "productos/creatina-monohidrato-200-g-one-fit/" },
     { pc: "img/banners/slider-3-pc.webp", cel: "img/banners/slider-3-cel.webp", link: "productos/creatina-monohidrato-300-g-ena-sport/" },
   ],
@@ -88,7 +88,6 @@ window.CONFIG = {
   promos: {
     titulo: "🎄 ¡Super Promo Fiestas!",
     banners: [
-      { pc: "img/banners/promo-1-pc.webp", cel: "img/banners/promo-1-cel.webp", link: "productos/creatina-monohidrato-300-g-star-nutrition/" },
       { pc: "img/banners/promo-2-pc.webp", cel: "img/banners/promo-2-cel.webp", link: "productos/creatina-monohidrato-200-g-one-fit/" },
       { pc: "img/banners/promo-3-pc.webp", cel: "img/banners/promo-3-cel.webp", link: "productos/creatina-monohidrato-300-g-ena-sport/" },
     ],
